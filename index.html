@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tripline: find attacks in your server logs</title>
+    <meta name="description" content="Open an SSH or web server log and see who attacked it. Runs entirely in your browser." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2317313d'/%3E%3Cpath d='M2 10h5l2-6 2 6h3' fill='none' stroke='%23ff8a75' stroke-width='1.8'/%3E%3C/svg%3E" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <p class="name">Tripline</p>
+      <p class="privacy">Logs are read in this browser and never uploaded.</p>
+    </header>
+
+    <main>
+      <section class="open" aria-label="Choose a log">
+        <label class="button primary" for="file">Open a log file</label>
+        <input id="file" type="file" class="visually-hidden" />
+        <button id="sample-ssh" type="button">SSH example</button>
+        <button id="sample-web" type="button">Web example</button>
+        <p id="source" role="status"></p>
+      </section>
+      <p id="error" role="alert" hidden></p>
+
+      <div id="results">
+        <section class="verdict">
+          <h1 id="headline"></h1>
+          <p id="summary"></p>
+        </section>
+
+        <section aria-labelledby="timeline-title">
+          <div class="section-head">
+            <h2 id="timeline-title">Activity over time</h2>
+            <ul class="legend">
+              <li><span class="key flagged"></span>Part of a finding</li>
+              <li><span class="key other"></span>Everything else</li>
+            </ul>
+          </div>
+          <div id="chart"></div>
+          <details class="plain">
+            <summary>Show as a table</summary>
+            <div id="chart-table" class="scroll"></div>
+          </details>
+        </section>
+
+        <section aria-labelledby="findings-title">
+          <div class="section-head">
+            <h2 id="findings-title">Findings</h2>
+            <button id="export" type="button">Download as CSV</button>
+          </div>
+          <div id="findings"></div>
+        </section>
+
+        <section aria-labelledby="ips-title">
+          <h2 id="ips-title">Addresses to look at</h2>
+          <div id="ips" class="scroll"></div>
+        </section>
+      </div>
+
+      <details class="plain settings">
+        <summary>Detection settings</summary>
+        <form id="settings">
+          <label>Failed logins before it's an attack <input name="failedLogins" type="number" min="2" max="1000" required /></label>
+          <label>Counted over how many minutes <input name="windowMinutes" type="number" min="1" max="1440" required /></label>
+          <label>Missing pages before it's a scan <input name="notFound" type="number" min="2" max="1000" required /></label>
+          <label>Quiet hours start (0 to 23) <input name="quietStart" type="number" min="0" max="23" required /></label>
+          <label>Quiet hours end (0 to 23) <input name="quietEnd" type="number" min="0" max="23" required /></label>
+        </form>
+      </details>
+    </main>
+  </body>
+</html>
