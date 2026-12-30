@@ -59,7 +59,3 @@ Some details worth a look:
 - Classic SSH logs don't record a year or time zone. Tripline picks the most recent possible year and shows the server's own clock. Web log times are shown in UTC.
 
 The example logs are invented, using addresses reserved for documentation. `npm run samples` regenerates them.
-
-## Credits
-
-Built with help from Claude, Anthropic's AI assistant. [MIT licence](LICENSE).
